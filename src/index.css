@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --bg: #07090E;
+  --bg-secondary: #0C1017;
+  --surface: #111623;
+  --surface-hover: #161D2E;
+  --surface-border: rgba(255, 255, 255, 0.06);
+  --primary: #6366F1;
+  --primary-light: #818CF8;
+  --primary-glow: rgba(99, 102, 241, 0.15);
+  --accent: #06B6D4;
+  --accent-glow: rgba(6, 182, 212, 0.12);
+  --text: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --muted: #64748B;
+  --danger: #F43F5E;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --gradient-start: #6366F1;
+  --gradient-end: #06B6D4;
+}
+
+[data-theme="light"] {
+  --bg: #F8FAFC;
+  --bg-secondary: #F1F5F9;
+  --surface: #FFFFFF;
+  --surface-hover: #F8FAFC;
+  --surface-border: rgba(0, 0, 0, 0.06);
+  --primary: #4F46E5;
+  --primary-light: #6366F1;
+  --primary-glow: rgba(79, 70, 229, 0.1);
+  --accent: #0891B2;
+  --accent-glow: rgba(8, 145, 178, 0.08);
+  --text: #0F172A;
+  --text-secondary: #475569;
+  --muted: #94A3B8;
+  --danger: #E11D48;
+  --success: #059669;
+  --warning: #D97706;
+  --gradient-start: #4F46E5;
+  --gradient-end: #0891B2;
+}
+
+[data-theme="amoled"] {
+  --bg: #000000;
+  --bg-secondary: #050505;
+  --surface: #0A0A0A;
+  --surface-hover: #111111;
+  --surface-border: rgba(255, 255, 255, 0.05);
+  --primary: #22C55E;
+  --primary-light: #4ADE80;
+  --primary-glow: rgba(34, 197, 94, 0.12);
+  --accent: #22C55E;
+  --accent-glow: rgba(34, 197, 94, 0.08);
+  --text: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --muted: #71717A;
+  --danger: #F43F5E;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --gradient-start: #22C55E;
+  --gradient-end: #06B6D4;
+}
+
+[data-theme="warm"] {
+  --bg: #0F0D0A;
+  --bg-secondary: #161210;
+  --surface: #1E1914;
+  --surface-hover: #2A231C;
+  --surface-border: rgba(255, 200, 100, 0.06);
+  --primary: #F59E0B;
+  --primary-light: #FBBF24;
+  --primary-glow: rgba(245, 158, 11, 0.12);
+  --accent: #F97316;
+  --accent-glow: rgba(249, 115, 22, 0.08);
+  --text: #FEF3C7;
+  --text-secondary: #D6C5A0;
+  --muted: #92816A;
+  --danger: #F43F5E;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --gradient-start: #F59E0B;
+  --gradient-end: #F97316;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body, #root {
+  min-height: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 10px;
+  opacity: 0.5;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Gradient text utility */
+.text-gradient {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass effect */
+.glass {
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Glow effect */
+.glow-primary {
+  box-shadow: 0 0 20px var(--primary-glow), 0 0 60px var(--primary-glow);
+}
+
+/* Animated gradient background */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Pulse glow */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Selection */
+::selection {
+  background: var(--primary-glow);
+  color: var(--text);
+}
