@@ -73,6 +73,34 @@ export interface Learning {
   timestamp: number;
 }
 
+export interface LearnTrack {
+  id?: number;
+  name: string;
+  color: string;
+  icon: string;
+  targetMinutesPerWeek: number;
+  createdAt: number;
+}
+
+export interface StudySession {
+  id?: number;
+  trackId: number;
+  durationMinutes: number;
+  notes: string;
+  date: string; // YYYY-MM-DD
+  timestamp: number;
+}
+
+export interface Milestone {
+  id?: number;
+  trackId: number;
+  title: string;
+  completed: boolean;
+  targetDate: string | null; // YYYY-MM-DD
+  completedAt: number | null;
+  timestamp: number;
+}
+
 export interface Expense {
   id?: number;
   amount: number;
@@ -111,6 +139,9 @@ class PersonalOSDB extends Dexie {
   expenses!: Table<Expense>;
   skills!: Table<Skill>;
   days!: Table<DayLog>;
+  learnTracks!: Table<LearnTrack>;
+  studySessions!: Table<StudySession>;
+  milestones!: Table<Milestone>;
 
   constructor() {
     super('PersonalOS');
@@ -126,6 +157,22 @@ class PersonalOSDB extends Dexie {
       expenses: '++id, category, timestamp',
       skills: '++id, parentId, timestamp',
       days: '++id, date, timestamp',
+    });
+    this.version(2).stores({
+      tasks: '++id, category, energyLevel, timestamp',
+      feedback: '++id, taskId, timestamp',
+      workouts: '++id, exercise, timestamp',
+      rules: '++id, type, key, timestamp',
+      decisions: '++id, timestamp',
+      dumps: '++id, category, timestamp',
+      sessions: '++id, type, timestamp',
+      learnings: '++id, topic, timestamp',
+      expenses: '++id, category, timestamp',
+      skills: '++id, parentId, timestamp',
+      days: '++id, date, timestamp',
+      learnTracks: '++id, createdAt',
+      studySessions: '++id, trackId, date, timestamp',
+      milestones: '++id, trackId, completed, timestamp',
     });
   }
 }

@@ -59,9 +59,10 @@ export const moduleRegistry: ModuleDefinition[] = [
   {
     id: 'learn-tracker',
     name: 'Learn',
-    icon: 'BookOpen',
-    description: 'Track learnings',
+    icon: 'GraduationCap',
+    description: 'Track parallel learning paths',
     component: lazy(() => import('../modules/learn-tracker/LearnTracker')),
+    navOrder: 5,
   },
   {
     id: 'expense-analyzer',
